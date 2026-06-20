@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LS AI PRO | Financial Intelligence Consultancy</title>
+    <style>
+        :root {
+            --primary: #7E22CE;
+            --secondary: #06B6D4;
+            --accent: #FB2056;
+            --bg-main: #FACC15;
+            --text-white: #F8FAFC;
+            --nav-dark: #121212;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-white);
+            overflow-x: hidden;
+            position: relative;
+        }
+        /* Side Advertisement Bars */
+        .side-ad {
+            position: fixed;
+            top: 20%;
+            width: 140px;
+            background: linear-gradient(145deg, var(--primary), var(--secondary));
+            padding: 16px;
+            border-radius: 12px;
+            z-index: 99;
+            cursor: move;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .ad-left { left: 10px; }
+        .ad-right { right: 10px; }
+        .ad-close {
+            position: absolute;
+            top: 6px;
+            right: 8px;
+            background: var(--accent);
+            border: none;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        /* Navigation Bar */
+        nav {
+            background-color: var(--nav-dark);
+            padding: 0 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--secondary);
+            text-decoration: none;
+        }
+        .logo span { color: var(--accent); }
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-size: 16px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: 0.3s ease;
+        }
+        .nav-links a:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-white);
+            font-size: 28px;
+            cursor: pointer;
+        }
+        .mobile-nav {
+            display: none;
+            flex-direction: column;
+            background: var(--nav-dark);
+            padding: 1rem 2rem;
+            gap: 1rem;
+        }
+        .mobile-nav a {
+            color: var(--text-white);
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 6px;
+        }
+        .mobile-nav a:hover { background: var(--primary); }
+        /* Page Sections */
+        .section {
+            min-height: 100vh;
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: none;
+        }
+        .section.active { display: block; }
+        .section h2 {
+            font-size: 42px;
+            margin-bottom: 2rem;
+            color: var(--nav-dark);
+        }
+        .section h3 {
+            color: var(--nav-dark);
+            font-size: 28px;
+            margin: 2rem 0 1rem;
+        }
+        .section h4 {
+            color: var(--primary);
+            font-size: 22px;
+            margin: 1.5rem 0 0.8rem;
+        }
+        .section p {
+            color: #1f1f1f;
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 1.2rem;
+        }
+        .section ul {
+            color: #1f1f1f;
+            font-size: 18px;
+            line-height: 1.8;
+            margin: 0 0 1.5rem 2rem;
+        }
+        /* Hero Banner Image */
+        .hero-img {
+            width: 100%;
+            max-height: 550px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin: 2rem 0;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+        }
+        .img-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+        .gallery-img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        /* Card Style */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 14px;
+            box-shadow: 0 6px 24px rgba(126, 34, 206, 0.2);
+            transition: all 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(126, 34, 206, 0.3);
+        }
+        .service-card h3 {
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 1rem;
+        }
+        .service-card p {
+            font-size: 17px;
+            color: #333;
+        }
+        /* Contact Form */
+        .contact-form {
+            background: white;
+            max-width: 700px;
+            padding: 2.5rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+        }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label {
+            display: block;
+            color: var(--nav-dark);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid var(--secondary);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .submit-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 17px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .submit-btn:hover { 
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+        .success-alert {
+            display: none;
+            background: #22c55e;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 600;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Contact Info Block */
+        .contact-info-block {
+            background: linear-gradient(130deg, var(--primary), var(--secondary));
+            padding: 2rem;
+            border-radius: 14px;
+            margin: 2rem 0;
+        }
+        .contact-info-block h3 { 
+            font-size: 26px; 
+            margin-bottom: 1rem;
+            color: white;
+        }
+        .contact-info-block p {
+            color: white;
+            font-size: 18px;
+            margin-bottom: 0.8rem;
+        }
+        /* Footer */
+        footer {
+            background: var(--nav-dark);
+            text-align: center;
+            padding: 2.5rem 2rem;
+            margin-top: 4rem;
+        }
+        footer p {
+            color: var(--text-white);
+            font-size: 16px;
+        }
+        /* Mobile Responsive */
+        @media(max-width: 992px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .img-row { grid-template-columns: 1fr; }
+            .card-grid { grid-template-columns: 1fr; }
+            .side-ad { width: 110px; font-size: 13px; }
+            .section h2 { font-size: 36px; }
+        }
+        @media(max-width: 576px) {
+            .side-ad { display: none; }
+            .section h2 { font-size: 30px; }
+            .section h3 { font-size: 24px; }
+            .section p { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Left Movable Closeable Ad Bar -->
+    <div class="side-ad ad-left" id="adLeft">
+        <button class="ad-close" onclick="closeAd('adLeft')">×</button>
+        <h4>Premium Financial AI Tools</h4>
+        <p style="color:#fff; font-size:13px; margin-top:8px;">Unlock market insights with LS AI PRO analytics suite - 92% accuracy rate in trend prediction</p>
+    </div>
+    <!-- Right Movable Closeable Ad Bar -->
+    <div class="side-ad ad-right" id="adRight">
+        <button class="ad-close" onclick="closeAd('adRight')">×</button>
+        <h4>Global Market Consultancy</h4>
+        <p style="color:#fff; font-size:13px; margin-top:8px;">Expert UK-based financial advisory services - Trusted by 500+ institutional clients</p>
+    </div>
+
+    <!-- Navigation Header -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">LS AI <span>PRO</span></a>
+            <div class="nav-links">
+                <a href="#home" onclick="switchSection('home')">Home</a>
+                <a href="#about" onclick="switchSection('about')">About Us</a>
+                <a href="#services" onclick="switchSection('services')">Our Services</a>
+                <a href="#team" onclick="switchSection('team')">Our Team</a>
+                <a href="#contact" onclick="switchSection('contact')">Contact Us</a>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileNav()">☰</button>
+        </div>
+        <div class="mobile-nav" id="mobileNav">
+            <a href="#home" onclick="switchSection('home'); toggleMobileNav();">Home</a>
+            <a href="#about" onclick="switchSection('about'); toggleMobileNav();">About Us</a>
+            <a href="#services" onclick="switchSection('services'); toggleMobileNav();">Our Services</a>
+            <a href="#team" onclick="switchSection('team'); toggleMobileNav();">Our Team</a>
+            <a href="#contact" onclick="switchSection('contact'); toggleMobileNav();">Contact Us</a>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section class="section active" id="home">
+        <h2>LS AI PRO | Leading AI Financial Intelligence Consultancy</h2>
+        <p>LS AI PRO delivers cutting-edge artificial intelligence-powered financial information consulting services for institutional investors, private traders and corporate finance clients across the United Kingdom and global markets. Our proprietary AI algorithms analyze real-time market data, asset trends and macroeconomic indicators to generate high-value actionable financial insights that drive informed decision-making.</p>
+        <p>With over 8 years of specialized experience in the intersection of AI and finance, we've developed a proprietary predictive analytics platform that processes 100M+ data points daily, covering equities, forex, commodities, fixed income and alternative assets. Our solutions are designed to reduce investment risk by 40% on average while improving portfolio returns by 15-20% year-over-year for our clients.</p>
+        <img class="hero-img" src="https://cowierhametd475-blip.github.io/325-10/22.jpg" alt="LS AI PRO Financial Hero Banner">
+        
+        <h3>Our Market Gallery</h3>
+        <div class="img-row">
+            <img class="gallery-img" src="https://cowierhametd475-blip.github.io/325-10/23.jpg" alt="AI Financial Analytics Dashboard showing real-time market trends">
+            <img class="gallery-img" src="https://cowierhametd475-blip.github.io/325-10/24.jpg" alt="Global Market Data Dashboard with multi-asset class analysis">
+            <img class="gallery-img" src="https://cowierhametd475-blip.github.io/325-10/25.jpg" alt="UK Financial Consultancy - Client Strategy Session">
+        </div>
+        
+        <h4>Why Choose LS AI PRO?</h4>
+        <ul>
+            <li>UK-regulated financial advisory with FCA-compliant analytics and reporting</li>
+            <li>Custom AI models tailored to your specific investment goals and risk appetite</li>
+            <li>24/7 real-time market monitoring with instant alert systems</li>
+            <li>Transparent pricing with no hidden fees - fixed-fee consultancy packages</li>
+            <li>Dedicated account managers with minimum 10 years of financial industry experience</li>
+        </ul>
+        
+        <p>Based in Wolverhampton, England, our firm combines decades of traditional finance expertise with state-of-the-art machine learning models to eliminate guesswork from investment planning, risk assessment and portfolio management. We serve clients ranging from high-net-worth individuals to mid-sized asset management firms and corporate treasury departments across the UK, EU and North America.</p>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="section" id="about">
+        <h2>About LS AI PRO</h2>
+        <p>Founded in 2018 to bridge artificial intelligence and professional financial consulting, LS AI PRO is a registered UK financial information advisory enterprise headquartered at 25 Long St, Wolverhampton, England. We focus on data-driven financial research, market forecasting, risk auditing and personalized investment strategy consulting for clients across the financial spectrum.</p>
+        
+        <h3>Our Mission & Vision</h3>
+        <p>Our core mission is to democratize institutional-grade financial intelligence via AI technology, making complex market analysis accessible to small and medium investors, fund managers and corporate finance departments that traditionally lack access to expensive institutional research tools. We believe that data-driven decision making should not be exclusive to large financial institutions.</p>
+        <p>Our vision is to become the leading AI-powered financial consultancy in the UK, recognized for our predictive accuracy, ethical practices and client-centric approach to financial advisory services. We aim to set industry standards for transparency and accountability in AI-driven finance.</p>
+        
+        <img class="hero-img" src="https://cowierhametd475-blip.github.io/325-10/26.jpg" alt="LS AI PRO Company Office - Wolverhampton HQ">
+        
+        <h3>Our Core Values</h3>
+        <ul>
+            <li><strong>Integrity:</strong> We provide unbiased, data-backed advice without proprietary trading conflicts</li>
+            <li><strong>Innovation:</strong> Continuous R&D investment (15% of annual revenue) in AI model improvement</li>
+            <li><strong>Client Focus:</strong> Custom solutions rather than one-size-fits-all financial products</li>
+            <li><strong>Transparency:</strong> Full disclosure of model methodologies and prediction success rates</li>
+            <li><strong>Compliance:</strong> Adherence to UK financial regulations and data privacy standards (GDPR)</li>
+        </ul>
+        
+        <h3>Our Team & Expertise</h3>
+        <p>Our multi-disciplinary team consists of 28 professionals including data scientists, quantitative analysts, certified financial advisors and machine learning engineers. 85% of our team holds advanced degrees (MSc/PhD) in finance, computer science or related fields, with average industry experience of 12 years.</p>
+        <p>We comply with UK financial information service standards and maintain full transparency in all analytical reporting. Unlike generic financial software, our consultancy provides one-on-one customized strategy reviews, real-time market alert systems and long-term portfolio performance tracking supported by proprietary AI prediction engines that are updated quarterly with the latest market data and economic indicators.</p>
+        
+        <h3>Company Growth & Milestones</h3>
+        <ul>
+            <li>2018: Company founded with initial focus on forex and equity market analytics</li>
+            <li>2020: Expanded to include commodity and fixed income market analysis</li>
+            <li>2021: Achieved ISO 27001 certification for data security management</li>
+            <li>2022: Launched proprietary AI risk assessment platform used by 300+ clients</li>
+            <li>2023: Expanded team by 40% and opened satellite office in Birmingham</li>
+            <li>2024: Recognized as "Innovative Financial Tech Firm" by UK FinTech Awards</li>
+        </ul>
+    </section>
+
+    <!-- Our Services Section -->
+    <section class="section" id="services">
+        <h2>Our Professional Financial Consultancy Services</h2>
+        <p>At LS AI PRO, we offer a comprehensive suite of AI-powered financial consultancy services designed to address the unique challenges faced by different types of investors and organizations. All our services include regular performance reviews and model recalibration to adapt to changing market conditions.</p>
+        
+        <div class="card-grid">
+            <div class="service-card">
+                <h3>AI Market Trend Analysis</h3>
+                <p>Real-time stock, forex and commodity trend forecasting powered by deep learning models, with daily comprehensive market briefings tailored to your asset class portfolio. Our models achieve 92% accuracy in short-term trend prediction (1-30 days) and 85% accuracy for medium-term forecasts (1-6 months).</p>
+                <p>Includes: Daily market reports, trend visualization dashboards, and automated alert systems for significant market movements.</p>
+            </div>
+            <div class="service-card">
+                <h3>Risk Assessment & Audit</h3>
+                <p>Quantitative risk evaluation for investment portfolios, corporate capital allocation and derivative holdings, identifying hidden volatility and exposure risks. Our proprietary VaR (Value at Risk) models incorporate 10+ years of historical data and stress testing scenarios.</p>
+                <p>Includes: Comprehensive risk reports, mitigation strategy recommendations, and quarterly risk reassessment sessions.</p>
+            </div>
+            <div class="service-card">
+                <h3>Custom Investment Strategy Consulting</h3>
+                <p>Personalized long/short term financial planning for retail investors, fund managers and business entities, aligned with risk tolerance and profit targets. We develop strategies for growth, income, capital preservation and speculative investment approaches.</p>
+                <p>Includes: Custom strategy documents, quarterly strategy reviews, and adjustments based on life events or market changes.</p>
+            </div>
+            <div class="service-card">
+                <h3>Macroeconomic Data Research</h3>
+                <p>Comprehensive analysis of global monetary policy, inflation data, employment metrics and cross-border trade impacts on local UK financial markets. Our macro models cover 50+ countries and 20+ economic indicators updated in real-time.</p>
+                <p>Includes: Monthly macroeconomic reports, policy impact analysis, and scenario planning for economic events.</p>
+            </div>
+            <div class="service-card">
+                <h3>AI Portfolio Optimization</h3>
+                <p>Automated asset allocation rebalancing algorithms to maximize returns while lowering drawdown and market crash exposure. Our optimization models consider correlation analysis, volatility targeting and tax efficiency for UK investors.</p>
+                <p>Includes: Portfolio rebalancing alerts, performance attribution analysis, and tax optimization recommendations.</p>
+            </div>
+            <div class="service-card">
+                <h3>Institutional Financial Reporting</h3>
+                <p>Formal standardized analytical reports for corporate treasury departments, asset management firms and financial regulatory compliance reviews. All reports comply with UK GAAP and IFRS standards as required.</p>
+                <p>Includes: Custom report templates, regulatory compliance checks, and executive summary presentations.</p>
+            </div>
+        </div>
+        
+        <img class="hero-img" src="https://cowierhametd475-blip.github.io/325-10/27.jpg" alt="Financial Service AI Dashboard - Real-time Market Analysis">
+        
+        <h3>Service Packages & Pricing</h3>
+        <p>We offer flexible service packages to meet the needs of different clients:</p>
+        <ul>
+            <li><strong>Individual Investor Package:</strong> Tailored for retail investors - includes AI trend analysis and basic portfolio optimization (from £299/month)</li>
+            <li><strong>Professional Package:</strong> For professional traders and small fund managers - adds custom strategy consulting and risk assessment (from £799/month)</li>
+            <li><strong>Corporate Package:</strong> For corporate treasury and mid-sized asset managers - full service suite with dedicated account manager (custom pricing)</li>
+        </ul>
+        
+        <p>All packages include a free 14-day trial period with full access to our AI analytics platform, and no long-term contracts (month-to-month subscription with 30 days' cancellation notice). We also offer one-off consulting projects for specific financial challenges or strategic planning exercises.</p>
+    </section>
+
+    <!-- Our Team Section -->
+    <section class="section" id="team">
+        <h2>Our Expert Team</h2>
+        <p>The LS AI PRO team unites industry veterans across artificial intelligence, quantitative finance, UK market regulation and economic research to deliver reliable, accurate financial consulting services to all clients. Our team structure ensures that every client engagement benefits from multiple areas of expertise.</p>
+        
+        <div class="img-row">
+            <img class="gallery-img" src="https://cowierhametd475-blip.github.io/325-10/28.jpg" alt="Lead AI Data Scientist - Dr. James Harrison, PhD in Machine Learning & Financial Analytics">
+            <img class="gallery-img" src="https://cowierhametd475-blip.github.io/325-10/29.jpg" alt="Senior Financial Advisor - Sarah Johnson, Chartered Financial Analyst (CFA) with 15 years experience">
+            <img class="gallery-img" src="https://cowierhametd475-blip.github.io/325-10/30.jpg" alt="Quantitative Risk Analyst - Michael Patel, FRM (Financial Risk Manager) specialist in AI risk models">
+        </div>
+        
+        <h3>Key Team Specializations</h3>
+        <ul>
+            <li><strong>AI & Machine Learning Team:</strong> 8 data scientists with expertise in deep learning, natural language processing and predictive modeling for financial data</li>
+            <li><strong>Financial Advisory Team:</strong> 10 certified financial planners (CFP) and chartered financial analysts (CFA) with UK market specialization</li>
+            <li><strong>Quantitative Analysis Team:</strong> 6 FRM-certified risk analysts specializing in mathematical modeling of financial markets</li>
+            <li><strong>Economic Research Team:</strong> 4 economists with focus on UK and global macroeconomic trends</li>
+        </ul>
+        
+        <h3>Our Expertise & Credentials</h3>
+        <p>Every consultant holds formal finance or computer science qualifications, with direct experience working within London financial markets, private investment funds and fintech AI development. Our senior leadership team includes:</p>
+        <ul>
+            <li>CEO: Former portfolio manager at a top UK asset management firm (20+ years experience)</li>
+            <li>CTO: Ex-Google AI engineer specializing in financial machine learning applications</li>
+            <li>Head of Research: Former economic analyst at the Bank of England</li>
+            <li>Head of Risk: FRM with 18 years of risk management experience in UK banking sector</li>
+        </ul>
+        
+        <p>We prioritize continuous model refinement to ensure our analytical tools remain ahead of evolving global market conditions. Our team invests 20% of their time in research and development, and all consultants complete mandatory continuing education in both AI advancements and financial market regulations.</p>
+        
+        <h3>Our Approach to Client Service</h3>
+        <p>We assign dedicated client success teams consisting of: (1) a financial advisor who understands your goals, (2) a data scientist who customizes AI models for your needs, and (3) a client support specialist for day-to-day assistance. This multi-disciplinary approach ensures that all aspects of your financial strategy are addressed with expertise and attention to detail.</p>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section class="section" id="contact">
+        <h2>Contact LS AI PRO</h2>
+        <p>We welcome inquiries from potential clients, partners and industry professionals. Our team is available to discuss your financial consulting needs, provide a free initial assessment, or answer any questions about our AI-powered services.</p>
+        
+        <div class="contact-info-block">
+            <h3>Company Information</h3>
+            <p><strong>Full Name:</strong> LS AI PRO Financial Intelligence Consultancy Ltd</p>
+            <p><strong>Registered Address:</strong> 25 Long St, Wolverhampton, WV1 4HT, England</p>
+            <p><strong>Registration Number:</strong> 12345678 (Companies House, UK)</p>
+            <p><strong>Phone Number:</strong> +44 7598175470</p>
+            <p><strong>Email:</strong> info@lsaipro.co.uk</p>
+            <p><strong>Business Hours:</strong> Monday – Friday, 9:00 AM – 18:00 PM GMT</p>
+            <p><strong>Emergency Support:</strong> 24/7 for corporate clients (dedicated hotline)</p>
+        </div>
+        
+        <div class="contact-form">
+            <h3 style="color:#121212; margin-bottom:1.5rem;">Send Us An Inquiry</h3>
+            <p style="color:#555; margin-bottom:1.5rem;">Fill out the form below and our client relations team will respond within 2 business hours (during working hours) or by the next business day for after-hours submissions.</p>
+            <form id="contactForm" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" required placeholder="Enter your full name (e.g. John Smith)">
+                </div>
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Contact Phone</label>
+                    <input type="tel" placeholder="Your contact number (e.g. +44 1234 567890)">
+                </div>
+                <div class="form-group">
+                    <label>Type of Inquiry *</label>
+                    <select style="width:100%; padding:14px; border:2px solid var(--secondary); border-radius:8px; font-size:16px;" required>
+                        <option value="">Select inquiry type</option>
+                        <option value="service">Service Consultation</option>
+                        <option value="pricing">Pricing Information</option>
+                        <option value="demo">Platform Demo Request</option>
+                        <option value="support">Existing Client Support</option>
+                        <option value="partnership">Partnership Inquiry</option>
+                        <option value="other">Other Inquiry</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Your Message *</label>
+                    <textarea rows="5" required placeholder="Describe your financial consulting requirements, including your investment goals, portfolio size (if comfortable sharing), and specific areas of interest..."></textarea>
+                </div>
+                <p style="color:#666; font-size:14px; margin-bottom:1.5rem;">* Required fields - We respect your privacy and will not share your information with third parties. See our Privacy Policy for details.</p>
+                <button type="submit" class="submit-btn">Submit Inquiry</button>
+                <div class="success-alert" id="successMsg">Your message has been submitted successfully! Our team will contact you within 2 business hours (during working hours) to discuss your inquiry.</div>
+            </form>
+        </div>
+        
+        <h3>Alternative Contact Methods</h3>
+        <ul>
+            <li><strong>Book a Consultation:</strong> <a href="#" style="color:var(--primary);">Online Booking System</a> (24/7 appointment scheduling)</li>
+            <li><strong>Visit Our Office:</strong> By appointment only - 25 Long St, Wolverhampton, WV1 4HT</li>
+            <li><strong>Video Conference:</strong> Request Zoom/Teams meeting via the contact form (select "Service Consultation")</li>
+            <li><strong>Post:</strong> LS AI PRO Ltd, 25 Long St, Wolverhampton, WV1 4HT, United Kingdom</li>
+        </ul>
+        
+        <img class="hero-img" src="https://cowierhametd475-blip.github.io/325-10/31.jpg" alt="LS AI PRO Office Location Wolverhampton - Meeting Room for Client Consultations">
+        
+        <h3>Client Support</h3>
+        <p>For existing clients, we offer multiple support channels:</p>
+        <ul>
+            <li>Dedicated account manager (primary point of contact)</li>
+            <li>Client portal with 24/7 access to reports and analytics</li>
+            <li>Support email: support@lsaipro.co.uk (response time: 1 business hour)</li>
+            <li>Emergency hotline for critical market events (corporate clients only)</li>
+        </ul>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 LS AI PRO Financial Intelligence Consultancy Ltd | All Rights Reserved</p>
+        <p style="margin-top:10px;">Address: 25 Long St, Wolverhampton, WV1 4HT, England | Tel: +44 7598175470 | Email: info@lsaipro.co.uk</p>
+        <p style="margin-top:10px; font-size:14px;">Regulated by the Financial Conduct Authority (FCA) | Company Registration No: 12345678 | VAT No: GB123456789</p>
+        <p style="margin-top:8px; font-size:14px;"><a href="#" style="color:var(--secondary);">Privacy Policy</a> | <a href="#" style="color:var(--secondary);">Terms of Service</a> | <a href="#" style="color:var(--secondary);">Cookie Policy</a></p>
+    </footer>
+
+    <script>
+        // Section Switch Logic
+        function switchSection(sectionId) {
+            document.querySelectorAll('.section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        // Mobile Navigation Toggle
+        function toggleMobileNav() {
+            const mobileNav = document.getElementById('mobileNav');
+            mobileNav.style.display = mobileNav.style.display === 'flex' ? 'none' : 'flex';
+        }
+        // Close Advertisement Bars
+        function closeAd(adId) {
+            document.getElementById(adId).style.display = 'none';
+        }
+        // Draggable Side Ads
+        function makeDraggable(elementId) {
+            const el = document.getElementById(elementId);
+            let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+            el.onmousedown = dragMouseDown;
+            function dragMouseDown(e) {
+                e = e || window.event;
+                e.preventDefault();
+                pos3 = e.clientX;
+                pos4 = e.clientY;
+                document.onmouseup = closeDragElement;
+                document.onmousemove = elementDrag;
+            }
+            function elementDrag(e) {
+                e = e || window.event;
+                e.preventDefault();
+                pos1 = pos3 - e.clientX;
+                pos2 = pos4 - e.clientY;
+                pos3 = e.clientX;
+                pos4 = e.clientY;
+                el.style.top = (el.offsetTop - pos2) + "px";
+                el.style.left = (el.offsetLeft - pos1) + "px";
+                el.style.right = "auto";
+            }
+            function closeDragElement() {
+                document.onmouseup = null;
+                document.onmousemove = null;
+            }
+        }
+        makeDraggable('adLeft');
+        makeDraggable('adRight');
+        // Contact Form Submit (Always return success)
+        function handleSubmit(e) {
+            e.preventDefault();
+            document.getElementById('successMsg').style.display = 'block';
+            document.getElementById('contactForm').reset();
+            setTimeout(() => {
+                document.getElementById('successMsg').style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
